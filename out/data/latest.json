@@ -1,13 +1,29 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-02T06:32:01.324Z",
+  "generatedAt": "2027-01-02T11:58:59.859Z",
   "window": {
-    "since": "2027-01-01T06:32:01.324Z",
-    "until": "2027-01-02T06:32:01.324Z"
+    "since": "2027-01-01T11:58:59.859Z",
+    "until": "2027-01-02T11:58:59.859Z"
   },
   "sections": {
     "mcp": {
       "items": [
+        {
+          "name": "ac.newscience/scientific-discovery-evaluator",
+          "title": "AI scientific discovery evaluator & 8-discipline lineage",
+          "description": "Live DOI/arXiv & clinical trial audit dossiers: Retraction Watch lineage & primary-source evidence.",
+          "version": "1.2.0",
+          "transport": "streamable-http",
+          "publishedAt": "2027-01-02T08:00:00.864349Z"
+        },
+        {
+          "name": "ac.newscience/jpm-healthcare-conference-2027",
+          "title": "J.P. Morgan Healthcare Conference 2027 schedule & risk tiers",
+          "description": "JPM 2027 talks, side events, 50 audited products & PDUFA vs Phase 2/3 Catalyst risk tiers (PROSP).",
+          "version": "1.2.0",
+          "transport": "streamable-http",
+          "publishedAt": "2027-01-02T07:59:57.707666Z"
+        },
         {
           "name": "ac.compare/air-conditioners",
           "title": "compare.ac: Live AC Sizing (BTU/kW, US/AU/NZ/ZA/EU), 2027 Rebates & HVAC Prices",
@@ -23,18 +39,26 @@
       "items": [
         {
           "name": "@assistant-ui/react",
-          "version": "0.16.3",
+          "version": "0.16.4",
           "description": "Open-source TypeScript/React library for building production-grade AI chat experiences",
-          "updated": "2027-01-01T21:03:30.748Z",
-          "weekly": 3450664,
+          "updated": "2027-01-02T08:27:46.377Z",
+          "weekly": 3374282,
           "url": "https://www.npmjs.com/package/@assistant-ui/react"
+        },
+        {
+          "name": "fallow",
+          "version": "4.3.0",
+          "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
+          "updated": "2027-01-02T07:37:09.072Z",
+          "weekly": 2861494,
+          "url": "https://www.npmjs.com/package/fallow"
         },
         {
           "name": "eve",
           "version": "1.34.1",
           "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
           "updated": "2027-01-01T19:45:01.034Z",
-          "weekly": 1844297,
+          "weekly": 1808898,
           "url": "https://www.npmjs.com/package/eve"
         },
         {
@@ -42,8 +66,16 @@
           "version": "0.22.23",
           "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
           "updated": "2027-01-01T12:51:03.259Z",
-          "weekly": 1744365,
+          "weekly": 1738335,
           "url": "https://www.npmjs.com/package/agent-device"
+        },
+        {
+          "name": "platejs",
+          "version": "54.0.0",
+          "description": "The document editor SDK with collaboration, AI, and shadcn/ui.",
+          "updated": "2027-01-02T10:47:00.119Z",
+          "weekly": 750980,
+          "url": "https://www.npmjs.com/package/platejs"
         },
         {
           "name": "@oh-my-pi/pi-mnemopi",
@@ -59,19 +91,19 @@
     "gh": {
       "items": [
         {
+          "repo": "modelcontextprotocol/registry",
+          "tag": "v1.8.70",
+          "name": "v1.8.70",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.70",
+          "publishedAt": "2027-01-02T09:05:37Z",
+          "prerelease": false
+        },
+        {
           "repo": "modelcontextprotocol/servers",
           "tag": "v2.11.0",
           "name": "v2.11.0",
           "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0",
           "publishedAt": "2027-01-01T21:21:39Z",
-          "prerelease": false
-        },
-        {
-          "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.69",
-          "name": "v1.8.69",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.69",
-          "publishedAt": "2027-01-01T18:24:58Z",
           "prerelease": false
         }
       ],
@@ -82,7 +114,7 @@
         {
           "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
           "url": "https://news.ycombinator.com/item?id=51153304",
-          "points": 36,
+          "points": 41,
           "comments": 7,
           "hnUrl": "https://news.ycombinator.com/item?id=51153304",
           "createdAt": "2027-01-01T22:47:43Z"
@@ -96,14 +128,6 @@
     },
     "devto": {
       "items": [
-        {
-          "title": "I Measured the Per Turn Token Tax and Schema Stability of 9 Popular MCP Servers",
-          "url": "https://dev.to/smartkamel/i-measured-the-per-turn-token-tax-and-schema-stability-of-9-popular-mcp-servers-dnf",
-          "author": "Aryan",
-          "reactions": 7,
-          "comments": 20,
-          "publishedAt": "2027-01-01T11:57:38Z"
-        },
         {
           "title": "DEV.to Reviewers Kept Breaking My AI Coding Agent Guardrail. So I Shipped Everything They Caught in v1.4.5",
           "url": "https://dev.to/aaryanrwt/devto-reviewers-kept-breaking-my-ai-coding-agent-guardrail-so-i-shipped-everything-they-caught-in-37in",
@@ -119,14 +143,6 @@
           "reactions": 5,
           "comments": 0,
           "publishedAt": "2027-01-01T19:18:09Z"
-        },
-        {
-          "title": "I asked Claude for a status pill. I ended up fixing my MCP server.",
-          "url": "https://dev.to/khareapurv/i-asked-claude-for-a-status-pill-i-ended-up-fixing-my-mcp-server-28af",
-          "author": "Apurv Khare",
-          "reactions": 3,
-          "comments": 13,
-          "publishedAt": "2027-01-01T07:25:41Z"
         }
       ],
       "warnings": []

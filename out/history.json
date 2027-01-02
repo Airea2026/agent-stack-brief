@@ -2,16 +2,16 @@
   {
     "date": "2027-01-02",
     "file": "digest-2027-01-02.md",
-    "total": 12,
+    "total": 14,
     "bySection": {
-      "mcp": 1,
+      "mcp": 3,
       "gh": 2,
-      "npm": 4,
+      "npm": 6,
       "osv": 0,
       "hn": 1,
-      "devto": 4
+      "devto": 2
     },
-    "summary": "1 new MCP server · 2 releases · 4 npm updates · 5 discussions"
+    "summary": "3 new MCP servers · 2 releases · 6 npm updates · 3 discussions"
   },
   {
     "date": "2027-01-01",

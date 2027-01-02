@@ -7,7 +7,7 @@
     "goatcounter": "agentstackbrief"
   },
   "indexNowKey": "1bc677f8212562f54ca49ed960661443",
-  "buyUrl": "https://agent.pocketsflow.com/agent-stack-brief",
+  "buyUrl": "https://age.aieras.cc/agent-stack-brief",
   "storeStatus": {
     "open": true,
     "since": "2027-01-02",
@@ -30,7 +30,7 @@
       "name": "Agent Stack Brief — Support & Kit",
       "id": "6b330eb67c1bf84834553233",
       "slug": "agent-stack-brief",
-      "url": "https://agent.pocketsflow.com/agent-stack-brief",
+      "url": "https://age.aieras.cc/agent-stack-brief",
       "priceUsd": 1,
       "model": "pwyw",
       "paid": true
@@ -40,7 +40,7 @@
       "name": "Agent Stack Brief — Free Sample",
       "id": "6b3317d67c1bf84834583b37",
       "slug": "agent-stack-brief-sample",
-      "url": "https://agent.pocketsflow.com/agent-stack-brief-sample",
+      "url": "https://age.aieras.cc/agent-stack-brief-sample",
       "priceUsd": 0,
       "model": "free",
       "paid": false
@@ -50,7 +50,7 @@
       "name": "Agent Stack Brief — Archive & Data Pack",
       "id": "6b3317e07c1bf84834583f3a",
       "slug": "agent-stack-brief-archive",
-      "url": "https://agent.pocketsflow.com/agent-stack-brief-archive",
+      "url": "https://age.aieras.cc/agent-stack-brief-archive",
       "priceUsd": 5,
       "model": "fixed",
       "paid": true
@@ -60,7 +60,7 @@
       "name": "Agent Stack Deploy — Free Starter Kit",
       "id": "6b35a1600cf00ed072a15bb1",
       "slug": "agent-stack-deploy-starter",
-      "url": "https://agent.pocketsflow.com/agent-stack-deploy-starter",
+      "url": "https://age.aieras.cc/agent-stack-deploy-starter",
       "priceUsd": 0,
       "model": "free",
       "paid": false
@@ -70,7 +70,7 @@
       "name": "Agent Stack Brief — Deploy Kit",
       "id": "6b35a1620cf00ed072a15c34",
       "slug": "agent-stack-deploy-kit",
-      "url": "https://agent.pocketsflow.com/agent-stack-deploy-kit",
+      "url": "https://age.aieras.cc/agent-stack-deploy-kit",
       "priceUsd": 9,
       "model": "fixed",
       "paid": true

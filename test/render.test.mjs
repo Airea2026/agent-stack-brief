@@ -11,6 +11,10 @@ const cfgWithBuy = { ...cfg, storeStatus: OPEN, buyUrl: "https://store.example/c
 const cfgNoBuy = { ...cfg, storeStatus: OPEN, buyUrl: "" };
 const cfgPaused = { ...cfg, storeStatus: { open: false, since: "2027-01-02", title: "Polishing v0.6 — sales are paused.", note: "Existing buyers keep their files." } };
 const digest = JSON.parse(readFileSync(new URL("test/fixtures/digest.json", root), "utf8"));
+// Store host comes from config.buyUrl so a storefront domain move never needs a test edit.
+const storeHostEsc = new URL(cfg.buyUrl).host.replace(/\./g, "\\.");
+const storeHrefRe = new RegExp(`href="https:\\/\\/${storeHostEsc}`);
+const storeHostRe = new RegExp(storeHostEsc);
 
 test("counts totals every section including devto", () => {
   const c = counts(digest);
@@ -195,7 +199,7 @@ test("llms.txt drops the CLI section when no npm package is configured and stays
   assert.ok(txt.includes("## Support and offline packs"));
   assert.ok(toLlmsTxt(cfgWithBuy) === toLlmsTxt(cfgWithBuy), "deterministic");
   const paused = toLlmsTxt({ ...cfg, storeStatus: { open: false, title: "t", note: "n" } });
-  assert.ok(paused.includes("## Status") && !/agent.pocketsflow.com/.test(paused), "paused llms.txt states the status instead of listing products for sale");
+  assert.ok(paused.includes("## Status") && !storeHostRe.test(paused), "paused llms.txt states the status instead of listing products for sale");
 });
 
 test("a clean issue reports every source as checked and carries no coverage warning", () => {
@@ -416,23 +420,23 @@ test("paused storefront: no checkout links anywhere, a paused notice on every pa
   for (const fn of [supportCta, topStrip, deployKitCta, moreSkusCta]) assert.equal(fn({ ...cfgWithBuy, ...opts }, "issue"), "", fn.name + " must be silent while paused");
   const html = toHtml(digest, { ...cfgWithBuy, ...opts });
   assert.ok(html.includes('class="paused"'), "issue page carries the notice");
-  assert.ok(!/href="https:\/\/agent\.pocketsflow\.com/.test(html), "no store link on the issue page");
+  assert.ok(!storeHrefRe.test(html), "no store link on the issue page");
   assert.ok(!/href="https:\/\/store\.example/.test(html), "no checkout link either");
   const dk = toDeployKit({ ...cfgWithBuy, ...opts });
   assert.ok(dk.includes('class="paused"') && dk.includes("Not on sale while we polish"), "deploy-kit page explains the pause");
-  assert.ok(!/href="https:\/\/agent\.pocketsflow\.com/.test(dk), "no buy button or offer link on the deploy-kit page");
+  assert.ok(!storeHrefRe.test(dk), "no buy button or offer link on the deploy-kit page");
   assert.ok(!dk.includes('"offers"'), "JSON-LD drops the offers while paused");
   assert.ok(dk.includes("What we can do") && dk.includes("Step 1"), "the explanatory content stays");
   const w = toHashnodeWidget({ ...cfgWithBuy, ...opts });
-  assert.ok(w.includes("sales paused") && !/href="https:\/\/agent\.pocketsflow\.com/.test(w), "widget swaps product links for the status link");
+  assert.ok(w.includes("sales paused") && !storeHrefRe.test(w), "widget swaps product links for the status link");
   const md = toMarkdown(digest, { ...cfgWithBuy, ...opts });
-  assert.ok(md.includes("Sales are paused") && !md.includes("store.example") && !md.includes("agent.pocketsflow.com/"), "markdown digest carries the status line, not links");
+  assert.ok(md.includes("Sales are paused") && !md.includes("store.example") && !md.includes(new URL(cfg.buyUrl).host + "/"), "markdown digest carries the status line, not links");
 });
 
 test("shipped config's sales switch matches the built pages, and the changelog records the shipped version", () => {
   assert.equal(typeof cfg.storeStatus.open, "boolean", "config.storeStatus.open is the single sales switch");
   const idx = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
-  const linked = /href="https:\/\/agent\.pocketsflow\.com/.test(idx);
+  const linked = storeHrefRe.test(idx);
   assert.equal(linked, cfg.storeStatus.open, "out/index.html must be rebuilt after flipping config.storeStatus.open (store links present iff open)");
   if (cfg.storeStatus.open) assert.ok(!idx.includes('class="paused"'), "open store: the issue page carries no paused notice");
   else assert.ok(idx.includes('class="paused"'), "paused store: the issue page carries the notice");

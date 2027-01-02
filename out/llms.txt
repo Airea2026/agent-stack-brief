@@ -18,11 +18,11 @@
 - Official MCP Registry name: `io.github.Airea2026/agent-stack-deploy`
 
 ## Support and offline packs (all reading is free)
-- [Agent Stack Brief — Support & Kit](https://agent.pocketsflow.com/agent-stack-brief) — $1+
-- [Agent Stack Brief — Free Sample](https://agent.pocketsflow.com/agent-stack-brief-sample) — free
-- [Agent Stack Brief — Archive & Data Pack](https://agent.pocketsflow.com/agent-stack-brief-archive) — $5
-- [Agent Stack Deploy — Free Starter Kit](https://agent.pocketsflow.com/agent-stack-deploy-starter) — free
-- [Agent Stack Brief — Deploy Kit](https://agent.pocketsflow.com/agent-stack-deploy-kit) — $9
+- [Agent Stack Brief — Support & Kit](https://age.aieras.cc/agent-stack-brief) — $1+
+- [Agent Stack Brief — Free Sample](https://age.aieras.cc/agent-stack-brief-sample) — free
+- [Agent Stack Brief — Archive & Data Pack](https://age.aieras.cc/agent-stack-brief-archive) — $5
+- [Agent Stack Deploy — Free Starter Kit](https://age.aieras.cc/agent-stack-deploy-starter) — free
+- [Agent Stack Brief — Deploy Kit](https://age.aieras.cc/agent-stack-deploy-kit) — $9
 
 ## Optional
-- [Tip the run](https://agent.pocketsflow.com/agent-stack-brief): optional, unlocks nothing — pay what you want, from 1.
+- [Tip the run](https://age.aieras.cc/agent-stack-brief): optional, unlocks nothing — pay what you want, from 1.

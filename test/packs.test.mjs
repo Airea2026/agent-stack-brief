@@ -52,5 +52,6 @@ test("sample README copy is config-driven (prices and names change with config, 
   // reverse lock: the pack script must not hardcode the shop URL or price copy again
   const src = readFileSync(new URL("scripts/pack-products.mjs", root), "utf8");
   assert.doesNotMatch(src, /agent\.pocketsflow\.com/);
+  assert.doesNotMatch(src, new RegExp(new URL(cfg.buyUrl).host.replace(/\./g, "\\.")));
   assert.doesNotMatch(src, /support the run from \$1/i);
 });

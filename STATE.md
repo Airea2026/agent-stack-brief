@@ -680,3 +680,16 @@
 - **本轮动作（gap → 动作 → 预期 → 复检）**：gap = 分发≈0（7 日回站 16、A 线 4 篇 82 阅读、npm 下载为镜像、下游目录未收录）；动作 = **Q1 Glama 目录提交**（当日外发 1/1）：先复核 `https://glama.ai/mcp/servers/Airea2026/agent-stack-deploy` 404（未自动收录）→ `.workbuddy/pw/glama-submit.mjs` 干跑 PASS → `--apply` 提交 Add Server「Runs from source」（Name=Agent Stack Deploy；repo=https://github.com/Airea2026/agent-stack-deploy；描述含 `npx agent-stack-deploy mcp`）→ 点击 Submit for Review 后弹窗关闭（无报错）；证据 `.workbuddy/pw/glama-filled.png` / `glama-submitted.png`，`channels.json` glama → `submitted`（lastActionAt 2027-01-02T07:07:00Z）。预期：审核邮件（含 Dockerfile 指引）发至 Glama 账号邮箱 soall@163.com，通过后 listing 200 并带来 `utm_source=glama` 回站/收录。复检：2027-01-05 12:00 CST（listing 404→200；仍无进展记 pending 不重复提交）。
 - **外发配额**：今日外发 1/1 已用（Glama），21:00 CST 窗口不再外发；outreach allowed=false（周 3/3，下次 2027-01-04T23:46Z）；A 线原创帖最早 2027-01-05 12:00 CST。
 - **需用户配合**（每周 ≤1 次提醒）：① Glama 审核/Dockerfile 邮件发到用户邮箱 **soall@163.com**，如收到请转发（或告知是否可代读）；② npm publish token 2027-01-07 到期，需续期；③ 上架后 7 天内外部反馈（至 2027-01-09，存 `.workbuddy/feedback-2027-01/`）。
+
+## 动作台账（2027-01-02 19:55 CST，店铺自定义域名切换：age.aieras.cc，用户拍板；非外发）
+
+- **用户决策**：用户域名 `aieras.cc` 要一个二级域名给本项目；讨论候选 `agent.` / `brief.` / `ag.` → 用户定 **`age.aieras.cc`**，并在 Cloudflare（NS ingrid/tate.ns.cloudflare.com）解析生效（HTTP 301→HTTPS 200，证书正常）。**实测落地形态与最初设想的 GitHub Pages 站点不同**：`age.aieras.cc` 是 **Pocketsflow 店铺自定义域名**（og:url=https://age.aieras.cc/、og:image=/api/og?store=agent；无头渲染首页 5 products 齐全，`/agent-stack-brief` 渲染 Support & Kit $1 PWYW 页正常；`check-product` 文档确认根域名归店铺）。所以本轮只做**店铺链接切换**，内容站点继续留在 `https://airea2026.github.io/agent-stack-brief/`（GitHub Pages 无法同时占用同一 host；如要把站点也搬上子域，需另选子域如 `brief.aieras.cc` 并在 Pages 设 CNAME，待用户拍板，本轮不动）。
+- **改动（单一真相驱动，不写死）**：
+  - `config.json`：`buyUrl` + 5 个 `productLine[].url` 的 host 由 `agent.pocketsflow.com` → `age.aieras.cc`（6 处，slug 不变）。
+  - `scripts/check-product.mjs`：站点页 store 链接检查（UTM / 暂停期无结账链接）从硬编码 `agent.pocketsflow.com` 改为从 `config.buyUrl` 推导 host 正则。
+  - 测试同步去硬编码：`test/render.test.mjs`（storeHrefRe / storeHostRe 由 config.buyUrl 派生，5 处断言）、`test/attribution.test.mjs`（fixture 用 cfg.siteUrl/cfg.buyUrl；README 归因断言 host 列表加 `age.aieras.cc`）、`test/packs.test.mjs`（反向锁：pack-products.mjs 不得写死旧 host 与 config.buyUrl host）。
+  - `README.md`：店铺链接 4 处改 `age.aieras.cc`。
+  - `out/`：`node src/build.mjs --fixture=out/data/latest.json` 离线重渲染（仅链接 host 变化，digest 内容 0 变化）。
+- **门禁**：`npm test` 79/79；`npm run gate`：79 测试 + 本地 44 pass·0 warn·0 fail + `test-kit` 12/12（pack:all 重打 5 zip）；附件比对 primary/sample/archive sha 变（含新 README/config）→ `.workbuddy/tmp/upload-060-fix.mjs --apply` 重传 3 个 SKU（HTTP 200，CDN MATCH=true，published 不变），deploy_free/deploy 未变；`check-product --live` → **96 pass · 0 warn · 0 skip · 0 fail**（5 SKU 页面 200 均走 `age.aieras.cc/<slug>`）。
+- **外部侧待办**：① dev.to 4 篇 A 线文章正文内旧店铺链接（`agent.pocketsflow.com`，6/6/6/5 处，含 utm）→ 改 `age.aieras.cc`（仅换 host，UTM 不变；旧链仍可用但域名不统一）；② Hashnode 4 篇同步文内的 store 链接（若存在）同步换 host；③ Pocketsflow 店铺显示名现在是 `agent`（首页 title「agent | Pocketsflow」），如需显示「Agent Stack Brief」要在后台 Store settings 改名（用户操作或下次查 API）。
+- **不改不动的**：站点 `siteUrl` 仍是 github.io（未决定站点子域）；STATE 历史条目/旧记录保留原样；C 线不动；今日外发配额 1/1（Glama）已用，本次非外发不动配额。

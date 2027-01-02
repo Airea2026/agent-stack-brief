@@ -38,6 +38,9 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
   const dist = (f) => path.join(rootDir, "dist", f);
   const need = (f) => existsSync(dist(f));
   const read = (f) => readZip(dist(f));
+  // Store host is derived from config.buyUrl (single source), never hardcoded here.
+  const storeHost = new URL(cfg.buyUrl).host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const storeHrefRe = new RegExp(`href="https:\\/\\/${storeHost}[^"]*"`, "g");
 
   // --- artifacts exist -------------------------------------------------------
   for (const f of Object.values(ROLE_ZIP)) {
@@ -218,9 +221,10 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     }
     const badUtm = [];
     for (const [page, html] of [["index.html", idx], ["deploy-kit.html", dk]]) {
-      for (const m of html.matchAll(/href="(https:\/\/agent\.pocketsflow\.com[^"]+)"/g)) {
-        const u = new URL(m[1].replace(/&amp;/g, "&"));
-        if (u.searchParams.get("utm_source") !== "site" || u.searchParams.get("utm_medium") !== "referral" || u.searchParams.get("utm_campaign") !== "agent-stack-brief") badUtm.push(`${page}: ${m[1].slice(0, 90)}`);
+      for (const m of html.matchAll(storeHrefRe)) {
+        const rawHref = m[0].slice('href="'.length, -1);
+        const u = new URL(rawHref.replace(/&amp;/g, "&"));
+        if (u.searchParams.get("utm_source") !== "site" || u.searchParams.get("utm_medium") !== "referral" || u.searchParams.get("utm_campaign") !== "agent-stack-brief") badUtm.push(`${page}: ${rawHref.slice(0, 90)}`);
       }
     }
     if (!badUtm.length) add("PASS", "copy.utm", "every store link on the two pages carries site/referral/agent-stack-brief UTM");
@@ -232,7 +236,7 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
       for (const p of pages) {
         const html = readFileSync(path.join(rootDir, "out", p), "utf8");
         if (!html.includes('class="paused"')) noNotice.push(p);
-        const m = html.match(/href="https:\/\/agent\.pocketsflow\.com[^"]*"/);
+        const m = html.match(storeHrefRe);
         if (m) leaks.push(`${p}: ${m[0].slice(0, 50)}`);
       }
       if (!noNotice.length) add("PASS", "closed.notice", `${pages.length} pages carry the paused-sales notice`);

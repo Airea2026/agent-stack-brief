@@ -26,14 +26,14 @@ test("utmUrl sets neutral fields and preserves existing query and hash", () => {
 
 test("attributeMarkdown tags only own site/shop links, never third-party citations", () => {
   const md = [
-    "site https://airea2026.github.io/agent-stack-brief/",
-    "shop https://agent.pocketsflow.com/agent-stack-brief",
+    `site ${cfg.siteUrl}`,
+    `shop ${cfg.buyUrl}`,
     "docs https://fastapi.tiangolo.com/tutorial/mcp/",
     "npm https://www.npmjs.com/package/ai",
   ].join("\n");
   const out = attributeMarkdown(md, cfg, { source: "devto", content: "article-9" });
-  assert.ok(out.includes("https://airea2026.github.io/agent-stack-brief/?utm_source=devto"));
-  assert.ok(out.includes("https://agent.pocketsflow.com/agent-stack-brief?utm_source=devto"));
+  assert.ok(out.includes(`${cfg.siteUrl}?utm_source=devto`));
+  assert.ok(out.includes(`${cfg.buyUrl}?utm_source=devto`));
   assert.ok(out.includes("utm_campaign=" + cfg.slug));
   assert.ok(out.includes("utm_content=article-9"));
   assert.ok(!out.includes("fastapi.tiangolo.com/tutorial/mcp/?utm"));
@@ -55,7 +55,7 @@ test("fixed CTA block is config-driven (free sample + paid support + archive), a
 test("README links back to the site/shop carry the github channel attribution", () => {
   const readme = readFileSync(new URL("README.md", root), "utf8");
   const a = attribution(cfg);
-  const own = [...readme.matchAll(/\]\((https:\/\/(?:airea2026\.github\.io|agent\.pocketsflow\.com)[^)]+)\)/g)].map((m) => m[1]);
+  const own = [...readme.matchAll(/\]\((https:\/\/(?:airea2026\.github\.io|age\.aieras\.cc)[^)]+)\)/g)].map((m) => m[1]);
   assert.ok(own.length >= 6, "expected README entry links");
   for (const u of own) {
     assert.ok(u.includes(`utm_source=${a.channels.github}`), `README link lacks github utm_source: ${u}`);

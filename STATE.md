@@ -694,3 +694,15 @@
 - **外部侧待办**：① dev.to 4 篇 A 线文章正文内旧店铺链接（`agent.pocketsflow.com`，6/6/6/5 处，含 utm）→ 改 `age.aieras.cc`（仅换 host，UTM 不变；旧链仍可用但域名不统一）；② Hashnode 4 篇同步文内的 store 链接（若存在）同步换 host；③ Pocketsflow 店铺显示名现在是 `agent`（首页 title「agent | Pocketsflow」），如需显示「Agent Stack Brief」要在后台 Store settings 改名（用户操作或下次查 API）。
 - **不改不动的**：站点 `siteUrl` 仍是 github.io（未决定站点子域）；STATE 历史条目/旧记录保留原样；C 线不动；今日外发配额 1/1（Glama）已用，本次非外发不动配额。
 - **落地复检（2027-01-02 20:30 CST）**：① push `6160043` 触发 digest 工作流（11:58:50Z 起，success）→ Pages 已部署：线上 `https://airea2026.github.io/agent-stack-brief/` 首页 5 个 SKU 链接全部为 `age.aieras.cc/<slug>`、旧 host 0 处；bot 随后提交 `d29d89c chore(digest)` 重抓当日数据（属正常设计）。② dev.to 4 篇 A 线文章正文旧店铺链接已通过 API 换 host（`5390708/5400264/5409505/5419241`：新 host 6/6/6/5 处、旧 host 0、canonical/标题/标签不变；脚本 `.workbuddy/pw/devto-store-domain.mjs`）。③ `npm run test:newuser` 第 1、2 次 6/7（`kit up.mjs --only=memory,context7` 握手失败），第 3 次 **8/8 · 131.2s**；手动用同参数解包 `dist/agent-stack-deploy-kit.zip` 跑 up.mjs 也 0 失败 → 判定为 npx 预取/握手瞬时波动，非交付物回归。④ 残留旧 host 发现：CLI/deploy 仓 `agent-stack-deploy/src/links.mjs` 写死 3 个旧店铺 URL（up.mjs 页脚 `utm_source=npm` 仍打印 `agent.pocketsflow.com`）——需改该仓并做 CLI patch 版本（0.6.1：同步 CLI package.json/server.json/src/version.mjs、config.deploy.kitVersion、kit/VERSION、三处 CHANGELOG、updates.json、npm publish（token 2027-01-07 到期）→ 重打包 → 重传 deploy/deploy_free → `--live` 96）；本轮未动，待用户确认或下轮排期。⑤ Hashnode 4 篇同步文正文若含旧 host，需用登录态改（本轮未做，低优先）。⑥ Pocketsflow 店铺显示名仍为 `agent`（首页 title），改「Agent Stack Brief」需后台 Store settings 操作。
+
+
+### 2027-01-02 20:55 CST · 店铺品牌视觉对齐（用户请求：风格 / 配色 / 头像 = aieras 门户页）
+- 参考：用户提供 `aieras-store.html`（aieras 门户页）——品牌橙 `#f97316`（hover `#ea580c`）、主文字 `#111827`、边框 `#e5e7eb`、浅底 `#f8fafc`、白色卡片；logo 为橙色圆角方块 + 白色圆环/竖线/圆点（aieras 构形）。
+- 实测根因：店铺色不只来自 store 级 `user.colors`，5 个 SKU 的商品级 `colors` 各自覆盖（primary/sample/archive 仍为旧蓝 `#2F5BFF`，deploy_free/deploy 为空继承店铺色）。
+- 已改（Pocketsflow API，仅写 colors；文案/价格/附件/发布状态未动）：
+  1) `POST /users/update` 写 store 级 colors → title `#111827` / buttons `#F97316` / buttonsText `#FFFFFF` / background `#F8FAFC` / text `#111827` / borders `#E5E7EB`；
+  2) `POST /products/update/{id}`（JSON）把同套 colors 写入 5 个 SKU 的商品级 colors。
+  3) 备份：`.workbuddy/pf-backup-2027-01-02-branding.json`（旧 user /me）、`.workbuddy/pf-backup-2027-01-02-branding-products.json`（5 商品旧 colors）。
+  4) 复检：商品页 CTA 实测 `rgb(249,115,22)`、页内链接变橙、底色 `#F8FAFC`；5 个 SKU `published=true`。
+- 头像：按 aieras logo SVG 生成 1024×1024 橙色渐变头像（`.workbuddy/pw/make-aieras-avatar.mjs` → `.workbuddy/pw/aieras-avatar-1024.png`），已 `POST /images` 上传成功（`https://cdn.pocketsflow.com/1798893516623_d2b5ca33_12e655d7455cb764.png`）。写回 `user.picture` 受阻：`POST /users/avatar`、`/users/logo` 需 dashboard 登录态（API key 返回 401 Bad credentials），`POST /users/update` 忽略 picture/avatar 等字段；dashboard profile 会话已过期（跳 /login）。**待用户在后台上传该 PNG**（或重新登录后再由我写入）。
+- 门禁修复：本次 `check-product --live` 出现 FAIL `kit.snapshot`（上一次 pack 之后又改了 STATE.md → kit 包内 STATE.md 与仓库不一致）——先 gate 重打包 → 重传受影响附件 → --live 复检（`live.npm-drift mcp-remote 0.21.4→0.21.6` 为上游发版漂移，WARN，未在本轮改 pin）。
